@@ -335,9 +335,10 @@ const TIERS=[[0,'新手旅人'],[300,'銀卡會員'],[800,'金卡會員'],[1600,
 
 /* ===== 存檔 ===== */
 const KEY='little-voyager-v2';
-const DEF={created:false,name:'',P:{g:'f',fur:'#c99a6b',tuft:'none',eyes:'round',cheek:'pink'},eq:{head:'',face:'',neck:'',outfit:'dress',back:'',hand:'',buddy:''},owned:['tee','dress'],pts:50,total:0,best:{},medals:[],streakMax:0,perfect:0,romaji:true,write:{}};
+const DEF={created:false,name:'',P:{g:'f',fur:'#c99a6b',tuft:'none',eyes:'round',cheek:'pink'},eq:{head:'',face:'',neck:'',outfit:'tee',back:'',hand:'',buddy:''},owned:['tee','dress'],pts:50,total:0,best:{},medals:[],streakMax:0,perfect:0,romaji:true,write:{}};
 let S;try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');S=Object.assign(structuredClone(DEF),o);S.P=Object.assign(structuredClone(DEF.P),o.P||{});S.eq=Object.assign(structuredClone(DEF.eq),o.eq||{})}catch(e){S=structuredClone(DEF)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(!S.created&&S.eq.outfit==='dress')S.eq.outfit='tee';
 const kanaDone=()=>STATIONS.filter(s=>S.best[s.id]).length;
 const dressed=()=>Object.keys(SLOTS).filter(k=>S.eq[k]).length;
 const tier=()=>{let t=TIERS[0];for(const x of TIERS)if(S.total>=x[0])t=x;return t};
