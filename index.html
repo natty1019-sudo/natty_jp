@@ -361,7 +361,7 @@ const MEDALS=[
 /* ===== Q 版角色 ===== */
 let cid=0;
 function face(P,mood){
-  const k='#2b1d16',f=P.g==='f',m=mood==='happy'?'smile':P.eyes;
+  const k='#2b1d16',f=P.g==='f',m=P.eyes;
   const rd=(x)=>`<ellipse cx="${x}" cy="104" rx="7" ry="9" fill="${k}"/><circle cx="${x+2.5}" cy="100" r="2.6" fill="#fff"/>`;
   const sp=(x)=>`<ellipse cx="${x}" cy="104" rx="8.5" ry="10.5" fill="${k}"/><circle cx="${x+3}" cy="99" r="3.2" fill="#fff"/><circle cx="${x-3}" cy="109" r="1.6" fill="#fff"/>`;
   const arc=(x)=>`<path d="M${x-8} 106Q${x} 96 ${x+8} 106" stroke="${k}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
